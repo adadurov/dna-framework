@@ -1,0 +1,36 @@
+﻿<Project>
+
+  <!--
+    Central Package Management for dna-framework.
+
+    This repository is also used as a submodule (PskOnline.Client.Demo/src/dna-framework).
+    MSBuild picks the CLOSEST Directory.Packages.props when walking up from a project, so this
+    file wins for the projects under Source\ - the framework keeps its own package versions and
+    stays buildable standalone (Source\Dna.Framework.sln, Source\Dna.Framework.AspNet.sln).
+
+    Project files reference packages without a Version attribute:
+        <PackageReference Include="Newtonsoft.Json" />
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+
+    <!-- Microsoft.Extensions.* family used across Dna.Framework. -->
+    <MsExtensionsVersion>3.1.0</MsExtensionsVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Dna.Framework" Version="1.0.7" />
+    <PackageVersion Include="Microsoft.AspNetCore.Hosting.Abstractions" Version="2.0.3" />
+    <PackageVersion Include="Newtonsoft.Json" Version="11.0.2" />
+
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="$(MsExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.EnvironmentVariables" Version="$(MsExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="$(MsExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="$(MsExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(MsExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Configuration" Version="$(MsExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Console" Version="$(MsExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="$(MsExtensionsVersion)" />
+  </ItemGroup>
+
+</Project>
